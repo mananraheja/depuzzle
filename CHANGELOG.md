@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Fixed `OllamaBackend._parse_ollama_ps` to select the row matching `self.model` (matching untagged names against `<name>:latest`) instead of always reading the first row, and raise a `RuntimeError` if the model is not listed.
+
 ## [0.3.2] - 2026-11-16
 
 ### Added
