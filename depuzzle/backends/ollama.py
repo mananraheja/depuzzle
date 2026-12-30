@@ -41,7 +41,22 @@ class OllamaBackend(BaseBackend):
         if len(lines) < 2:
             raise RuntimeError("No running Ollama models found")
 
-        columns = lines[1].split()
+        target_model = (
+            self.model
+            if ":" in self.model.rsplit("/", 1)[-1]
+            else f"{self.model}:latest"
+        )
+
+        columns = None
+        for line in lines[1:]:
+            row = line.split()
+            if row and row[0] == target_model:
+                columns = row
+                break
+
+        if columns is None:
+            raise RuntimeError(f"Model '{self.model}' not found in 'ollama ps' output")
+
         if len(columns) < 7:
             raise RuntimeError("Unexpected output from 'ollama ps'")
 
